@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kids Wear Market</title>
+
+    <style>
+        :root {
+            --primary: #8ecae6;
+            --primary-dark: #5ba6cc;
+            --pink: #ffb6c9;
+            --lavender: #d9c2f0;
+            --yellow: #ffe6a7;
+            --background: #fffaf3;
+            --card: #ffffff;
+            --text: #526477;
+            --heading: #344b63;
+            --nav: #e6f4fa;
+            --border: #e7edf2;
+            --muted: #8493a3;
+        }
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(120deg, #dff4ff, #ffe5ed);
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        header h1 {
+            color: #344b63;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        header h3 {
+            color: #526477;
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--nav);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: var(--heading);
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e78ba8;
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1100px;
+            width: 90%;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--heading);
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        /* Product Grid */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(100, 130, 150, 0.10);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 22px rgba(100, 130, 150, 0.18);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 13px;
+            margin-bottom: 12px;
+        }
+
+        .product-card h2 {
+            color: var(--heading);
+            margin: 8px 0;
+        }
+
+        .product-card p {
+            margin: 5px 0;
+        }
+
+        .price {
+            color: #e78ba8;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e4f6e9;
+            color: #43875a;
+            padding: 5px 13px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        /* Category Section */
+        .category-section {
+            background: #f0f8ff;
+            padding: 25px;
+            border-radius: 18px;
+            margin-top: 40px;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+
+        .category-list li {
+            background: white;
+            padding: 13px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+
+        .category-list li:hover {
+            background: var(--yellow);
+        }
+
+        /* Footer */
+        footer {
+            background: #e6f4fa;
+            color: var(--heading);
+            text-align: center;
+            padding: 20px;
+            margin-top: 45px;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            header h3 {
+                font-size: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+                font-size: 14px;
+            }
+
+            main {
+                width: 94%;
+            }
+
+            .product-card img {
+                height: 200px;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+        }
+
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+
+            :root {
+                --background: #202b36;
+                --card: #2c3947;
+                --text: #d5e0e9;
+                --heading: #e7f1fa;
+                --nav: #293d4d;
+                --border: #465565;
+                --muted: #aab8c5;
+            }
+
+            /* Keep header text visible */
+            header h1 {
+                color: #344b63;
+            }
+
+            header h3 {
+                color: #526477;
+            }
+
+            .category-section {
+                background: #293d4d;
+            }
+
+            .category-list li {
+                background: #2c3947;
+                color: var(--text);
+            }
+
+            footer {
+                background: #293d4d;
+                color: var(--heading);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🧸 Kids Wear Market</h1>
+        <h3>Buy Kids Wear - Sell Kids Wear - Dress Your Little Ones</h3>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="post-wear.html">Post Kids Wear</a>
+        <a href="about.html">About Us</a>
+    </nav>
+
+    <main>
+
+        <!-- Available Products -->
+        <h2 class="section-title">🛍️ Available Kids Wear</h2>
+
+        <section class="product-container">
+
+            <!-- Product One -->
+            <div class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400"
+                    alt="Kids Clothing"
+                >
+
+                <p>Kids casual wear</p>
+
+                <h2>Baby T-Shirt</h2>
+
+                <p class="price">350 Taka</p>
+                <p>Category: Casual Wear</p>
+                <p>Size: 2-4 Years</p>
+
+                <span class="status">Available</span>
+
+            </div>
+
+            <!-- Product Two -->
+            <div class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400"
+                    alt="Baby Clothes"
+                >
+
+                <p>Baby clothing</p>
+
+                <h2>Kids Dress</h2>
+
+                <p class="price">650 Taka</p>
+                <p>Category: Party Wear</p>
+                <p>Size: 3-5 Years</p>
+
+                <span class="status">Available</span>
+
+            </div>
+
+        </section>
+
+        <!-- Kids Wear Categories -->
+        <section class="category-section">
+
+            <h2 class="section-title">🎀 Kids Wear Categories</h2>
+
+            <ul class="category-list">
+                <li>👶 Baby Clothes</li>
+                <li>👕 T-Shirts</li>
+                <li>👖 Shirts and Pants</li>
+                <li>👗 Party Wear</li>
+                <li>🧥 Winter Wear</li>
+                <li>🎒 School Uniforms</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Kids Wear Market. All Rights Reserved.</p>
+        <p>Made with ❤️ for Little Ones</p>
+    </footer>
+
+</body>
+</html>

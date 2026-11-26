@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post Kids Wear - Kids Wear Market</title>
+
+    <style>
+
+        /* =====================================
+           1. ROOT VARIABLES - BABY THEME
+        ===================================== */
+
+        :root {
+            --primary: #8ecae6;
+            --primary-dark: #5ba6cc;
+            --pink: #ffb6c9;
+            --lavender: #d9c2f0;
+            --yellow: #ffe6a7;
+
+            --background: #fffaf3;
+            --card: #ffffff;
+
+            --text: #526477;
+            --heading: #344b63;
+
+            --nav: #e6f4fa;
+            --border: #e7edf2;
+            --muted: #8493a3;
+
+            --shadow: 0 6px 20px rgba(100, 130, 160, 0.10);
+        }
+
+
+        /* =====================================
+           2. UNIVERSAL SELECTOR
+        ===================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================
+           3. TAG SELECTORS
+        ===================================== */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            color: var(--heading);
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =====================================
+           4. HEADER
+        ===================================== */
+
+        .site-header {
+            background: linear-gradient(
+                135deg,
+                #dff3fc,
+                #fce4ec,
+                #f0e7ff
+            );
+
+            padding: 45px 15px;
+            text-align: center;
+        }
+
+        #site-title {
+            color: #47647d;
+            font-size: 2.2rem;
+        }
+
+        .subtitle {
+            color: #71869a;
+            margin-top: 8px;
+        }
+
+        .header-label {
+            display: inline-block;
+
+            background: white;
+            color: #729bb5;
+
+            padding: 7px 18px;
+            border-radius: 30px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            margin-top: 15px;
+
+            box-shadow: var(--shadow);
+        }
+
+
+        /* =====================================
+           5. NAVIGATION
+        ===================================== */
+
+        .main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: var(--nav);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 10px;
+
+            padding: 13px;
+        }
+
+        .main-nav a {
+            color: #526f85;
+
+            display: inline-block;
+            padding: 9px 17px;
+
+            border-radius: 25px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .main-nav a:hover {
+            background: white;
+            color: #4c96bb;
+        }
+
+        .main-nav a:active {
+            background: var(--pink);
+        }
+
+        .main-nav a:not(.active) {
+            border: 1px solid transparent;
+        }
+
+        .main-nav a.active {
+            background: white;
+            color: #4c96bb;
+            box-shadow: var(--shadow);
+        }
+
+
+        /* =====================================
+           6. MAIN CONTAINER
+        ===================================== */
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+
+            margin: 35px auto;
+            padding: 10px;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title::before {
+            content: "🧸 ";
+        }
+
+        .section-title::after {
+            content: "";
+
+            display: block;
+
+            width: 65px;
+            height: 4px;
+
+            background: var(--pink);
+
+            margin-top: 7px;
+            border-radius: 10px;
+        }
+
+
+        /* =====================================
+           7. HERO SECTION
+        ===================================== */
+
+        .form-hero {
+            background: linear-gradient(
+                135deg,
+                #e3f5fc,
+                #fce5ed,
+                #f0e9ff
+            );
+
+            padding: 35px 20px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .form-hero h2 {
+            color: #47647d;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .form-hero p {
+            color: #71869a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+
+        /* =====================================
+           8. FORM CARD
+        ===================================== */
+
+        .form-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            padding: 30px;
+            margin: 25px auto;
+
+            box-shadow: var(--shadow);
+
+            position: relative;
+            z-index: 1;
+
+            overflow: hidden;
+        }
+
+        .form-description {
+            color: var(--muted);
+            margin: 10px 0 25px;
+        }
+
+
+        /* =====================================
+           9. FLEXBOX AND GRID
+        ===================================== */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+
+        /* =====================================
+           10. LABELS
+        ===================================== */
+
+        label {
+            font-weight: bold;
+            color: var(--heading);
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e8799b;
+        }
+
+
+        /* =====================================
+           11. ATTRIBUTE SELECTORS
+        ===================================== */
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            background: var(--card);
+            color: var(--text);
+
+            font-family: inherit;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        /* =====================================
+           12. PSEUDO-CLASSES
+        ===================================== */
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px rgba(142, 202, 230, 0.20);
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: var(--pink);
+        }
+
+
+        /* =====================================
+           13. PSEUDO-ELEMENTS
+        ===================================== */
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--muted);
+        }
+
+        .form-group:first-child label {
+            color: var(--heading);
+        }
+
+
+        /* =====================================
+           14. TEXTAREA
+        ===================================== */
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+
+        /* =====================================
+           15. CATEGORY AND SIZE SELECT
+        ===================================== */
+
+        select {
+            cursor: pointer;
+        }
+
+        select:focus {
+            border-color: var(--primary-dark);
+        }
+
+
+        /* =====================================
+           16. BUTTON
+        ===================================== */
+
+        .submit-btn {
+            width: 100%;
+
+            background: var(--primary);
+            color: #344b63;
+
+            border: none;
+            border-radius: 30px;
+
+            padding: 14px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--pink);
+            transform: translateY(-3px);
+
+            box-shadow: var(--shadow);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+
+        /* =====================================
+           17. FORM INFORMATION
+        ===================================== */
+
+        .info-box {
+            background: #eaf7fd;
+
+            border-left: 4px solid var(--primary);
+
+            padding: 16px;
+
+            border-radius: 10px;
+
+            margin-top: 25px;
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #526f85;
+        }
+
+
+        /* =====================================
+           18. BOX MODEL
+        ===================================== */
+
+        .example-spacing {
+            margin: 10px 20px;
+            padding: 10px 15px;
+        }
+
+        /*
+        Content = Form content
+        Padding = Inner spacing
+        Border = Boundary
+        Margin = Outer spacing
+
+        Margin collapse:
+        Vertical margins between block elements
+        can collapse into one margin.
+        */
+
+
+        /* =====================================
+           19. DISPLAY PROPERTIES
+        ===================================== */
+
+        .site-header {
+            display: block;
+        }
+
+        .header-label {
+            display: inline-block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+
+        /* =====================================
+           20. POSITION AND OVERFLOW
+        ===================================== */
+
+        .back-top {
+            position: fixed;
+
+            bottom: 20px;
+            right: 20px;
+
+            z-index: 200;
+
+            width: 48px;
+            height: 48px;
+
+            background: var(--primary-dark);
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 22px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .back-top:hover {
+            background: #4c96bb;
+        }
+
+
+        /* =====================================
+           21. FOOTER
+        ===================================== */
+
+        .site-footer {
+            background: #e6f4fa;
+
+            color: #71869a;
+
+            text-align: center;
+
+            padding: 28px;
+            margin-top: 40px;
+        }
+
+        .site-footer p {
+            margin-bottom: 5px;
+        }
+
+
+        /* =====================================
+           22. MEDIA QUERY
+           MOBILE FIRST
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 95%;
+            }
+
+            .form-card {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            #site-title {
+                font-size: 1.6rem;
+            }
+
+            .form-hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .main-nav {
+                gap: 3px;
+            }
+
+            .main-nav a {
+                padding: 7px 9px;
+                font-size: 13px;
+            }
+
+        }
+
+
+        /* =====================================
+           23. DARK MODE
+        ===================================== */
+
+        @media (prefers-color-scheme: dark) {
+
+            :root {
+                --background: #172536;
+                --card: #26394d;
+
+                --text: #e5edf5;
+                --heading: #f4f7fb;
+
+                --nav: #24394e;
+                --border: #3a4d61;
+                --muted: #b1c0cf;
+
+                --shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            }
+
+            .site-header,
+            .form-hero {
+                background: linear-gradient(
+                    135deg,
+                    #304b65,
+                    #61465e
+                );
+            }
+
+            .site-header #site-title,
+            .form-hero h2 {
+                color: white;
+            }
+
+            .subtitle,
+            .form-hero p {
+                color: #e0e7ef;
+            }
+
+            .info-box {
+                background: #304b65;
+            }
+
+            .info-box p {
+                color: #e0e7ef;
+            }
+
+            .site-footer {
+                background: #24394e;
+                color: #d5e0ea;
+            }
+
+            .main-nav a.active {
+                background: #385e79;
+                color: white;
+            }
+
+        }
+
+
+        /* =====================================
+           24. EXTRA SMALL SCREENS
+        ===================================== */
+
+        @media (max-width: 350px) {
+
+            .form-card {
+                padding: 13px;
+            }
+
+            .main-nav {
+                gap: 2px;
+            }
+
+            .main-nav a {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <h1 id="site-title">
+            Kids Wear Market 🧸
+        </h1>
+
+        <p class="subtitle">
+            Cute Styles - Comfortable Clothing - Happy Kids
+        </p>
+
+        <span class="header-label">
+            ♡ Fashion for Little Ones ♡
+        </span>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="main-nav">
+
+        <a href="index.html">
+            🏠 Home
+        </a>
+
+        <a href="post-wear.html" class="active">
+            👕 Post Kids Wear
+        </a>
+
+        <a href="about.html">
+            💗 About Us
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="form-hero">
+
+            <div class="hero-icon">
+                🧸 🎀 ☁️
+            </div>
+
+            <h2>
+                Share Your Kids Wear
+            </h2>
+
+            <p>
+                Add your lovely kids clothing products
+                and share them with our community.
+            </p>
+
+        </section>
+
+
+        <!-- PRODUCT FORM -->
+
+        <section class="form-card">
+
+            <h2 class="section-title">
+                Product Information Form
+            </h2>
+
+            <p class="form-description">
+                Please provide the product details below
+                to create your kids wear listing.
+            </p>
+
+
+            <form action="#" method="post">
+
+                <div class="form-grid">
+
+
+                    <!-- PRODUCT NAME -->
+
+                    <div class="form-group">
+
+                        <label for="product">
+                            Product Name
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="product"
+                            name="product"
+                            placeholder="e.g. Baby Cotton Dress"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PRICE -->
+
+                    <div class="form-group">
+
+                        <label for="price">
+                            Price (৳)
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="price"
+                            name="price"
+                            placeholder="Enter price in Taka"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="category"
+                            name="category"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option>Baby Clothes</option>
+                            <option>T-Shirt</option>
+                            <option>Shirt and Pants</option>
+                            <option>Party Wear</option>
+                            <option>Winter Wear</option>
+                            <option>School Uniform</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SIZE -->
+
+                    <div class="form-group">
+
+                        <label for="size">
+                            Size
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="size"
+                            name="size"
+                            required
+                        >
+
+                            <option value="">
+                                Select size
+                            </option>
+
+                            <option>0-1 Year</option>
+                            <option>1-2 Years</option>
+                            <option>2-4 Years</option>
+                            <option>4-6 Years</option>
+                            <option>6-10 Years</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- COLOR -->
+
+                    <div class="form-group">
+
+                        <label for="color">
+                            Color
+                        </label>
+
+                        <input
+                            type="text"
+                            id="color"
+                            name="color"
+                            placeholder="e.g. Baby Pink"
+                        >
+
+                    </div>
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            placeholder="Enter quantity"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full-width">
+
+                        <label for="description">
+                            Product Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Describe the product, fabric, condition, and other details..."
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <div style="margin-top: 25px;">
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        ♡ Submit Product
+                    </button>
+
+                    <p style="
+                        text-align: center;
+                        color: var(--muted);
+                        font-size: 13px;
+                        margin-top: 12px;
+                    ">
+                        Fields marked with * are required.
+                    </p>
+
+                </div>
+
+
+            </form>
+
+
+            <!-- INFORMATION BOX -->
+
+            <div class="info-box">
+
+                <p>
+                    <strong>🧸 Note:</strong>
+                    Please provide accurate product details
+                    and prices before submitting your listing.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- BACK TO TOP -->
+
+    <a href="#" class="back-top" aria-label="Back to top">
+        ↑
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <p>
+            ♡ &copy; 2026 Kids Wear Market ♡
+        </p>
+
+        <p>
+            Made with love for little ones.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
