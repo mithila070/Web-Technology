@@ -8,11 +8,21 @@
 
     <title>About Us - Kids Wear Market</title>
 
+    <!-- Tailwind CSS -->
+    <script>
+        tailwind = {
+            config: {
+                corePlugins: {
+                    preflight: false
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <style>
 
-        /* =====================================
-           1. ROOT VARIABLES - BABY THEME
-        ===================================== */
+        /* 1. ROOT VARIABLES - BABY THEME */
 
         :root {
             --primary: #8ecae6;
@@ -35,9 +45,7 @@
         }
 
 
-        /* =====================================
-           2. UNIVERSAL SELECTOR
-        ===================================== */
+        /* 2. UNIVERSAL SELECTOR */
 
         * {
             margin: 0;
@@ -46,18 +54,14 @@
         }
 
 
-        /* =====================================
-           3. BODY AND TAG SELECTORS
-        ===================================== */
+        /* 3. BODY AND TAG SELECTORS */
 
         body {
             font-family: Arial, sans-serif;
             background: var(--background);
             color: var(--text);
-
             font-size: 16px;
             line-height: 1.7;
-
             min-height: 100vh;
             overflow-x: hidden;
         }
@@ -77,13 +81,11 @@
         hr {
             border: none;
             border-top: 1px solid var(--border);
-            margin: 35px 0;
+            margin: 40px 0;
         }
 
 
-        /* =====================================
-           4. HEADER
-        ===================================== */
+        /* 4. HEADER */
 
         .site-header {
             background: linear-gradient(
@@ -93,43 +95,37 @@
                 #f0e7ff
             );
 
-            padding: 45px 15px;
+            padding: 55px 15px;
             text-align: center;
         }
 
         #site-title {
             color: #47647d;
-            font-size: 2.2rem;
+            font-size: 2.3rem;
+            font-weight: bold;
             letter-spacing: 1px;
         }
 
         .subtitle {
             color: #71869a;
-            margin-top: 8px;
+            margin-top: 10px;
             font-size: 1rem;
         }
 
         .header-label {
             display: inline-block;
-
             background: white;
             color: #729bb5;
-
-            padding: 7px 18px;
+            padding: 8px 20px;
             border-radius: 30px;
-
             font-size: 13px;
             font-weight: bold;
-
             margin-top: 15px;
-
             box-shadow: var(--shadow);
         }
 
 
-        /* =====================================
-           5. NAVIGATION
-        ===================================== */
+        /* 5. NAVIGATION */
 
         .main-nav {
             position: sticky;
@@ -143,37 +139,31 @@
             align-items: center;
 
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
 
-            padding: 13px;
+            padding: 15px;
+
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
         }
 
         .main-nav a {
             color: #526f85;
-
             display: inline-block;
-
-            padding: 9px 17px;
-
+            padding: 9px 18px;
             border-radius: 25px;
-
             font-size: 14px;
             font-weight: bold;
-
             transition: 0.3s;
         }
 
         .main-nav a:hover {
             background: white;
             color: #4c96bb;
+            transform: translateY(-2px);
         }
 
         .main-nav a:active {
             background: var(--pink);
-        }
-
-        .main-nav a:not(.active) {
-            border: 1px solid transparent;
         }
 
         .main-nav a.active {
@@ -183,21 +173,19 @@
         }
 
 
-        /* =====================================
-           6. MAIN CONTAINER
-        ===================================== */
+        /* 6. MAIN CONTAINER */
 
         .container {
             width: 90%;
-            max-width: 1100px;
-
-            margin: 35px auto;
+            max-width: 1150px;
+            margin: 45px auto;
             padding: 10px;
         }
 
         .section-title {
-            font-size: 1.6rem;
-            margin-bottom: 22px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            margin-bottom: 25px;
         }
 
         .section-title::before {
@@ -206,22 +194,16 @@
 
         .section-title::after {
             content: "";
-
             display: block;
-
-            width: 65px;
+            width: 70px;
             height: 4px;
-
             background: var(--pink);
-
-            margin-top: 7px;
+            margin-top: 8px;
             border-radius: 10px;
         }
 
 
-        /* =====================================
-           7. HERO SECTION
-        ===================================== */
+        /* 7. HERO SECTION */
 
         .about-hero {
             background: linear-gradient(
@@ -231,21 +213,18 @@
                 #f0e9ff
             );
 
-            padding: 55px 25px;
-
+            padding: 60px 25px;
             border-radius: 25px;
-
             text-align: center;
-
-            margin-bottom: 40px;
-
+            margin-bottom: 45px;
             position: relative;
             overflow: hidden;
+            box-shadow: var(--shadow);
         }
 
         .hero-icon {
             font-size: 55px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .about-hero h2 {
@@ -256,76 +235,53 @@
 
         .about-hero h2::after {
             content: "";
-
             display: block;
-
-            width: 70px;
+            width: 75px;
             height: 4px;
-
             background: var(--pink);
-
-            margin: 10px auto;
+            margin: 12px auto;
             border-radius: 10px;
         }
 
         .about-hero p {
             color: #71869a;
-
-            max-width: 700px;
-
+            max-width: 750px;
             margin: 0 auto;
         }
 
 
-        /* =====================================
-           8. CSS GRID
-        ===================================== */
+        /* 8. CSS GRID */
 
         .about-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(auto-fill, minmax(250px, 1fr));
-
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             grid-template-rows: auto;
-
-            gap: 22px;
+            gap: 25px;
         }
 
 
-        /* =====================================
-           9. ABOUT CARDS
-        ===================================== */
+        /* 9. ABOUT CARDS */
 
         .about-card {
             background: var(--card);
-
             border: 1px solid var(--border);
             border-radius: 20px;
-
-            padding: 27px;
+            padding: 30px;
             margin: 0;
-
             position: relative;
             z-index: 1;
-
             overflow: hidden;
-
             box-shadow: var(--shadow);
-
-            transition: transform 0.3s ease,
-                        box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .about-card:hover {
-            transform: translateY(-6px);
-
-            box-shadow:
-                0 12px 25px rgba(100, 130, 160, 0.16);
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(100, 130, 160, 0.16);
         }
 
         .about-card h3 {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             margin-bottom: 12px;
         }
 
@@ -335,25 +291,18 @@
         }
 
 
-        /* =====================================
-           10. CARD ICONS
-        ===================================== */
+        /* 10. CARD ICONS */
 
         .card-icon {
-            width: 65px;
-            height: 65px;
-
+            width: 68px;
+            height: 68px;
             display: flex;
             justify-content: center;
             align-items: center;
-
             background: #e6f4fc;
-
             border-radius: 20px;
-
-            font-size: 32px;
-
-            margin-bottom: 18px;
+            font-size: 34px;
+            margin-bottom: 20px;
         }
 
         .about-card:nth-child(2) .card-icon {
@@ -365,9 +314,7 @@
         }
 
 
-        /* =====================================
-           11. PURPOSE LIST
-        ===================================== */
+        /* 11. PURPOSE LIST */
 
         .purpose-list {
             margin-top: 15px;
@@ -375,18 +322,12 @@
 
         .purpose-list li {
             list-style: none;
-
-            padding: 14px 18px;
-
+            padding: 16px 20px;
             background: var(--card);
-
             border: 1px solid var(--border);
             border-radius: 12px;
-
-            margin-bottom: 12px;
-
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
-
             transition: 0.3s;
         }
 
@@ -403,7 +344,7 @@
         }
 
         .purpose-list li:hover {
-            transform: translateX(5px);
+            transform: translateX(6px);
         }
 
         .purpose-list li::before {
@@ -413,46 +354,33 @@
         }
 
 
-        /* =====================================
-           12. CATEGORIES
-        ===================================== */
+        /* 12. CATEGORIES */
 
         .category-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(auto-fill, minmax(180px, 1fr));
-
-            gap: 18px;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
         }
 
         .category-item {
             background: var(--card);
-
             border: 1px solid var(--border);
             border-radius: 20px;
-
-            padding: 25px 12px;
-
+            padding: 28px 12px;
             text-align: center;
-
             box-shadow: var(--shadow);
-
             transition: 0.3s;
         }
 
         .category-item:hover {
-            transform: translateY(-6px);
-
+            transform: translateY(-7px);
             border-color: var(--primary);
-
-            box-shadow:
-                0 10px 20px rgba(142, 202, 230, 0.2);
+            box-shadow: 0 10px 22px rgba(142, 202, 230, 0.2);
         }
 
         .category-icon {
-            font-size: 38px;
-            margin-bottom: 10px;
+            font-size: 40px;
+            margin-bottom: 12px;
         }
 
         .category-item h3 {
@@ -484,37 +412,31 @@
         }
 
 
-        /* =====================================
-           13. OUR VALUES
-        ===================================== */
+        /* 13. OUR VALUES */
 
         .values-container {
             display: flex;
-
             flex-direction: row;
-
             justify-content: space-between;
             align-items: stretch;
-
             flex-wrap: wrap;
-
-            gap: 15px;
+            gap: 18px;
             margin-top: 20px;
         }
 
         .value-item {
             flex: 1 1 180px;
-
             background: var(--card);
-
-            padding: 23px;
-
+            padding: 27px;
             border: 1px solid var(--border);
             border-radius: 18px;
-
             text-align: center;
-
             box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
         }
 
         .value-item h3 {
@@ -527,9 +449,7 @@
         }
 
 
-        /* =====================================
-           14. OUR GOAL
-        ===================================== */
+        /* 14. OUR GOAL */
 
         .goal-section {
             background: linear-gradient(
@@ -539,26 +459,20 @@
             );
 
             border-radius: 25px;
-
-            padding: 40px 25px;
-
+            padding: 50px 25px;
             text-align: center;
-
             margin-top: 30px;
+            box-shadow: var(--shadow);
         }
 
         .goal-section p {
             max-width: 750px;
-
             margin: 0 auto;
-
             color: #71869a;
         }
 
 
-        /* =====================================
-           15. BOX MODEL
-        ===================================== */
+        /* 15. BOX MODEL */
 
         .example-spacing {
             margin: 10px 20px;
@@ -577,9 +491,7 @@
         */
 
 
-        /* =====================================
-           16. DISPLAY PROPERTIES
-        ===================================== */
+        /* 16. DISPLAY PROPERTIES */
 
         .site-header {
             display: block;
@@ -598,9 +510,7 @@
         }
 
 
-        /* =====================================
-           17. POSITION AND OVERFLOW
-        ===================================== */
+        /* 17. POSITION AND OVERFLOW */
 
         .site-footer {
             position: static;
@@ -608,37 +518,29 @@
 
         .back-top {
             position: fixed;
-
-            bottom: 20px;
-            right: 20px;
-
+            bottom: 22px;
+            right: 22px;
             z-index: 200;
-
-            width: 48px;
-            height: 48px;
-
+            width: 50px;
+            height: 50px;
             background: var(--primary-dark);
             color: white;
-
             border-radius: 50%;
-
             display: flex;
             justify-content: center;
             align-items: center;
-
-            font-size: 22px;
-
+            font-size: 24px;
             box-shadow: var(--shadow);
+            transition: 0.3s;
         }
 
         .back-top:hover {
             background: #4c96bb;
+            transform: translateY(-4px);
         }
 
 
-        /* =====================================
-           18. GRID FR UNIT
-        ===================================== */
+        /* 18. GRID FR UNIT */
 
         .grid-example {
             display: grid;
@@ -647,20 +549,14 @@
         }
 
 
-        /* =====================================
-           19. FOOTER
-        ===================================== */
+        /* 19. FOOTER */
 
         .site-footer {
             background: #e6f4fa;
-
             color: #71869a;
-
             text-align: center;
-
-            padding: 28px;
-
-            margin-top: 40px;
+            padding: 30px 15px;
+            margin-top: 50px;
         }
 
         .site-footer p {
@@ -668,10 +564,7 @@
         }
 
 
-        /* =====================================
-           20. MEDIA QUERY
-           MOBILE FIRST
-        ===================================== */
+        /* 20. RESPONSIVE DESIGN */
 
         @media (min-width: 600px) {
 
@@ -682,7 +575,6 @@
             .about-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
         }
 
         @media (min-width: 900px) {
@@ -694,13 +586,10 @@
             .about-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
-
         }
 
 
-        /* =====================================
-           21. DARK MODE
-        ===================================== */
+        /* 21. DARK MODE */
 
         @media (prefers-color-scheme: dark) {
 
@@ -734,8 +623,14 @@
             }
 
             .subtitle,
-            .about-hero p {
+            .about-hero p,
+            .goal-section p {
                 color: #e0e7ef;
+            }
+
+            .header-label {
+                background: #26394d;
+                color: #d5e0ea;
             }
 
             .category-item:nth-child(n) {
@@ -752,12 +647,14 @@
                 color: white;
             }
 
+            .main-nav a:hover {
+                background: #385e79;
+                color: white;
+            }
         }
 
 
-        /* =====================================
-           22. SMALL SCREEN ADJUSTMENT
-        ===================================== */
+        /* 22. SMALL SCREEN ADJUSTMENT */
 
         @media (max-width: 400px) {
 
@@ -769,6 +666,10 @@
                 font-size: 1.5rem;
             }
 
+            .about-hero {
+                padding: 35px 15px;
+            }
+
             .main-nav {
                 gap: 3px;
             }
@@ -778,6 +679,13 @@
                 font-size: 13px;
             }
 
+            .container {
+                width: 95%;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
         }
 
     </style>
@@ -790,7 +698,7 @@
 
     <!-- HEADER -->
 
-    <header class="site-header">
+    <header class="site-header text-center">
 
         <h1 id="site-title">
             Kids Wear Market 🧸
@@ -809,7 +717,7 @@
 
     <!-- NAVIGATION -->
 
-    <nav class="main-nav">
+    <nav class="main-nav flex flex-wrap justify-center items-center">
 
         <a href="index.html">
             🏠 Home
@@ -828,12 +736,12 @@
 
     <!-- MAIN CONTENT -->
 
-    <main class="container">
+    <main class="container mx-auto">
 
 
         <!-- HERO SECTION -->
 
-        <section class="about-hero">
+        <section class="about-hero rounded-xl text-center">
 
             <div class="hero-icon">
                 🧸 🎀 ☁️
@@ -864,10 +772,10 @@
                 Who We Are
             </h2>
 
-            <div class="about-grid">
+            <div class="about-grid grid gap-6">
 
 
-                <article class="about-card">
+                <article class="about-card rounded-xl shadow-md">
 
                     <div class="card-icon">
                         👶
@@ -884,7 +792,7 @@
                 </article>
 
 
-                <article class="about-card">
+                <article class="about-card rounded-xl shadow-md">
 
                     <div class="card-icon">
                         👕
@@ -901,7 +809,7 @@
                 </article>
 
 
-                <article class="about-card">
+                <article class="about-card rounded-xl shadow-md">
 
                     <div class="card-icon">
                         🛍️
@@ -968,7 +876,7 @@
                 Our Categories
             </h2>
 
-            <div class="category-grid">
+            <div class="category-grid grid gap-5">
 
 
                 <div class="category-item">
@@ -1053,7 +961,7 @@
                 What We Focus On
             </h2>
 
-            <div class="values-container">
+            <div class="values-container flex flex-wrap gap-4">
 
 
                 <div class="value-item">
@@ -1111,7 +1019,7 @@
 
         <!-- OUR GOAL -->
 
-        <section class="goal-section">
+        <section class="goal-section rounded-xl text-center">
 
             <div class="hero-icon">
                 🌈
@@ -1146,7 +1054,7 @@
 
     <!-- FOOTER -->
 
-    <footer class="site-footer">
+    <footer class="site-footer text-center">
 
         <p>
             ♡ &copy; 2026 Kids Wear Market ♡
